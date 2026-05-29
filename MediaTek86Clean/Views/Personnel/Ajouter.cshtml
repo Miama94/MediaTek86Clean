@@ -1,0 +1,13 @@
+﻿@model MediaTek86Clean.Models.Personnel
+<h2>Ajouter un personnel</h2>
+@using (Html.BeginForm())
+{
+    <label>Nom</label>
+    @Html.TextBoxFor(m => m.Nom)
+    <br /><br />
+    <button type="submit">Ajouter</button>
+
+}
+
+
+

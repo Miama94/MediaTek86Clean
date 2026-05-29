@@ -1,0 +1,21 @@
+﻿
+@model List<MediaTek86Clean.Models.Personnel>
+
+@{
+    ViewBag.Title = "Personnel";
+}
+
+<h2>Liste du personnel</h2>
+<table border="1">
+    <tr>
+        <th>Nom</th>
+    </tr>
+@foreach (var p in Model)
+{
+    <tr>
+        <td>@p.Nom</td>
+    </tr>
+
+}
+</table>
+
