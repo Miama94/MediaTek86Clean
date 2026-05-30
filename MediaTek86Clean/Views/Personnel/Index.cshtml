@@ -1,19 +1,25 @@
 ﻿
 @model List<MediaTek86Clean.Models.Personnel>
 
-@{
-    ViewBag.Title = "Personnel";
-}
+
 
 <h2>Liste du personnel</h2>
-<table border="1">
+
+<table border="1" style="border-collapse: collapse;">
     <tr>
-        <th>Nom</th>
+        <th style="padding:8px;">Nom</th>
+        <th style="padding:8px;">Actions</th>
     </tr>
+
 @foreach (var p in Model)
 {
     <tr>
-        <td>@p.Nom</td>
+        <td style="padding:8px;">@p.Nom</td>
+        <td style="padding:8px;">
+            @Html.ActionLink("Modifier", "Modifier", new { id = p.IdPersonnel }) |
+
+            @Html.ActionLink("Supprimer", "Supprimer",  new { id = p.IdPersonnel })
+        </td>
     </tr>
 
 }

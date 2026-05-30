@@ -1,0 +1,19 @@
+﻿@model MediaTek86Clean.Models.Personnel
+
+<h2>Modifier un personnel</h2>
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.IdPersonnel)
+    <div>
+        Nom :
+        @Html.TextBoxFor(m => m.Nom)
+    </div>
+
+    <div>
+        Prénom :
+        @Html.TextBoxFor(m => m.Prenom)
+    </div>
+    <input type="submit" value="Enregistrer" />
+
+}
+

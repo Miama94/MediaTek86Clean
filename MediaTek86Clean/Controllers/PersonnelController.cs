@@ -26,9 +26,21 @@ namespace MediaTek86Clean.Controllers
         [HttpPost]
         public ActionResult Ajouter(Personnel p)
         {
-            var dal = new MediaTek86Clean.DAL.DAL();
+            var dal = new MediaTek86Clean.DAL.DAL(); 
             dal.AjouterPersonnel(p);
             return RedirectToAction("Index");
+        }
+       public ActionResult Modifier(int id)
+        {
+            var dal = new MediaTek86Clean.DAL.DAL();
+            var liste = dal.GetAllPersonnel();
+            var p = liste.FirstOrDefault(x => x.IdPersonnel == id);
+            return View(p);
+        }
+        public ActionResult Supprimer(int id)
+        {
+            
+            return Content("SUPPRIMER ARRIVE ID =" +id);
         }
     }
 }
