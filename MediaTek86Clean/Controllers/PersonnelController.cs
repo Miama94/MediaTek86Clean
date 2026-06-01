@@ -42,5 +42,11 @@ namespace MediaTek86Clean.Controllers
             
             return Content("SUPPRIMER ARRIVE ID =" +id);
         }
+        public ActionResult Absence(int id)
+        {
+            var dal = new MediaTek86Clean.DAL.DAL();
+            var liste = dal.GetAbsenceByPersonnel(id);
+            return View(liste);
+        }
     }
 }

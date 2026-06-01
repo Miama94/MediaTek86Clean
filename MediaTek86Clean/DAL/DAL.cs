@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using MediaTek86Clean.Models;
 using MySql.Data.MySqlClient;
 
@@ -56,6 +57,33 @@ namespace MediaTek86Clean.DAL
             cmd.ExecuteNonQuery();
             connexion.Close();
 
+        }
+        public List<Absence> GetAbsenceByPersonnel(int idPersonnel)
+        {
+            List<Absence> liste = new List<Absence>();
+
+            connexion.Open();
+            string sql = @"SELECT idpersonnel, datedebut, datefin, idmotif FROM absence WHERE idpersonnel = @id";
+
+            MySqlCommand cmd = new MySqlCommand(sql, connexion);
+            cmd.Parameters.AddWithValue("@id", idPersonnel);
+
+            MySqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                Absence a = new Absence();
+
+                a.IdPersonnel = Convert.ToInt32(reader["idpersonnel"]);
+                a.DateDebut = Convert.ToDateTime(reader["datedebut"]);
+                a.DateFin = Convert.ToDateTime(reader["datefin"]);
+                a.IdMotif = Convert.ToInt32(reader["idmotif"]);
+
+                liste.Add(a);
+            }
+            reader.Close();
+            connexion.Close();
+
+            return liste;
         }
             
        

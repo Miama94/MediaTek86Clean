@@ -238,6 +238,7 @@
     <Content Include="Views\Personnel\Ajouter.cshtml" />
     <Content Include="Views\Login\Index.cshtml" />
     <Content Include="Views\Personnel\Modifier.cshtml" />
+    <Content Include="Views\Personnel\Absence.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

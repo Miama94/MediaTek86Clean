@@ -1,0 +1,22 @@
+﻿@model List < MediaTek86Clean.Models.Absence>
+
+
+
+<h2>Liste des absences</h2>
+<table border="1">
+    <tr>
+        <th>Date début</th>
+        <th>Date fin</th>
+        <th>Motif</th>
+    </tr>
+
+@foreach (var a in Model)
+{
+    <tr>
+        <td>@a.DateDebut</td>
+        <td>@a.DateFin</td>
+        <td>@a.IdMotif</td>
+    </tr>
+
+}
+</table>
